@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>LUCIO 042 — Portfolio</title>
+<style>
+    :root{
+      --bg:#ffffff;
+      --fg:#000000;
+      --muted:#6b7280;
+      --bar:#000000;
+      --pill:#111111;
+      --accent:#0f172a;
+      --card:#f1f5f9;
+      --linkblue:#1d4ed8;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui, sans-serif;color:var(--fg);background:var(--bg)}
+    header{text-align:center;padding:28px 16px 8px}
+    h1{font-size:clamp(32px,6vw,64px);margin:0 0 6px;letter-spacing:0.06em}
+    h2{font-size:clamp(14px,2.6vw,18px);margin:0 0 22px;font-style:italic;color:var(--muted)}
+    .header-image{max-width:100%;height:auto;border-radius:12px;margin-bottom:20px}
+    nav.tabs{background:var(--bar);border-radius:999px;padding:6px;display:inline-flex;gap:6px}
+    .tab-btn{appearance:none;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px 16px;border-radius:999px;font-size:15px}
+    .tab-btn[aria-selected="true"]{background:#1f2937}
+    main{max-width:1200px;margin:0 auto;padding:0 16px 64px}
+    .section{display:none}
+    .section.active{display:block}
+    .indice{margin:20px 0;padding:10px;background:var(--card);border-radius:8px;text-align:center}
+    .indice a{margin:0 20px;color:var(--linkblue);text-decoration:none;font-weight:bold;font-size:1.1em}
+    .album{display:flex;flex-wrap:wrap;gap:20px;margin:40px 0;padding-bottom:20px;border-bottom:1px solid #ccc;align-items:flex-start}
+    .album:nth-child(even){flex-direction:row-reverse}
+    .album img{max-width:300px;width:100%;border-radius:8px;object-fit:cover}
+    .album-info{flex:1;min-width:240px}
+    .album-info h4{margin:0 0 10px;font-size:1.15em}
+    h3.alias-title{text-align:center;font-size:1.8em;margin-top:40px}
+    .links a{display:inline-block;margin:4px 6px;padding:6px 10px;background:#fff;border:1px solid #ccc;border-radius:6px;text-decoration:none;color:#111}
+    #visual .gallery{display:grid;grid-template-columns:1fr;gap:12px;place-items:center}
+    #visual img.art{width:100%;max-width:100vw;height:auto;max-height:90vh;object-fit:contain;border-radius:12px;border:1px solid #e5e7eb;background:#fff;-webkit-user-drag:none;user-select:none;touch-action:manipulation;}
+  
+
+
+    .album-sub{font-style:italic;font-size:1.06em;color:var(--muted)}
+
+    .album-info ul, .album-info ol{
+      list-style-position: inside;
+      padding-left: 0;
+      margin-left: 0;
+      text-align: left;
+    }
+        </style>
+<script>
+    function showSection(id){
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b=>{
+        b.setAttribute('aria-selected', String(b.dataset.target===id));
+      });
+    }
+    function scrollToAnchor(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    }
+  </script>
+</head>
+<body>
+<header>
+<h1>LUCIO 042</h1>
+<h2>Si me defino me limito</h2>
+<img alt="Imagen de cabecera" class="header-image" src="https://i.imgur.com/kLJkmLY.jpeg"/>
+<div class="tabs-wrap">
+<nav class="tabs">
+<button aria-selected="true" class="tab-btn" data-target="musica" onclick="showSection('musica')">🎵 Música</button>
+<button aria-selected="false" class="tab-btn" data-target="visual" onclick="showSection('visual')">🎨 Obras Visuales</button>
+</nav>
+</div>
+</header>
+<main>
+<section class="section active" id="musica">
+<div class="indice">
+<a href="#lucio042" onclick="scrollToAnchor('lucio042')">Lucio 042</a>
+<a href="#mudo" onclick="scrollToAnchor('mudo')">Mudo</a>
+<a href="#gebo042" onclick="scrollToAnchor('gebo042')">GEBO 042</a>
+<a href="#muchacho2" onclick="scrollToAnchor('muchacho2')">Muchacho 2</a>
+</div>
+<h3 class="alias-title" id="lucio042">Lucio 042</h3>
+<div class="album">
+<img alt="Portada de Inextricable" src="https://a5.mzstatic.com/us/r1000/0/Music126/v4/70/8e/91/708e91f9-5e83-c7ab-be50-05ace5169757/0.jpg"/>
+<div class="album-info">
+<h4>Inextricable (2023)</h4><div class="album-sub">(EP)</div><p>Primer EP solista, grabado en Chacarita (la misma casa donde Mateo Ronn sacó la foto de la portada). Semi-sincericidio, auto-producido, un EP que aprecio mucho.</p>
+<ul><li>1. Sol Naciente – prod. GEBO 042</li><li>2. Enemigo – prod. GEBO 042</li><li>3. Rio – prod. GEBO 042</li></ul>
+<div class="links">
+<a aria-disabled="true" href="#">Spotify (próximamente)</a>
+<a aria-disabled="true" href="#">YouTube (próximamente)</a>
+<a aria-disabled="true" href="#">Bandcamp (próximamente)</a>
+</div>
+</div>
+</div>
+<div class="album" style="display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 1rem;; align-items: center; gap: 12px;">
+<img alt="Portada de Rumbo de Cambio" src="https://i.imgur.com/fvEZdV9.jpeg" style="max-width: 300px; height: auto; border-radius: 8px;"/><div class="album-info" style="flex: 1; direction: ltr; text-align: left; margin-left: auto; width: 33%;">
+<h4>Rumbo de Cambio (2024)</h4><div class="album-sub album-sub">(EP)</div><p>Tercer proyecto junto a Toto (OCRE 9). El primer EP después de dos LPs. Producciones de las que ególatramente quise encargarme yo.</p>
+<ul><li>1. 120 y 4 - prod. Mudo</li><li>2. Los gatos en el tejado - prod. Mudo</li><li>3. Rumbo de Cambio - prod. Mudo</li><li>4. Rueguen por Nosotros - prod. Mudo</li><li>5. Interpreludio Amerika - prod. Mudo</li><li>6. Primer Fundamento - prod. Mudo</li></ul>
+<div class="links">
+<a href="#" target="_blank">Spotify</a>
+<a href="#" target="_blank">YouTube</a>
+<a href="#" target="_blank">Bandcamp</a>
+<a href="https://www.discogs.com/release/32653317-Fulgora-Lucio-042-OCRE-Rumbo-de-Cambio" target="_blank">Discogs</a>
+</div>
+</div></div>
+<h3 class="alias-title" id="mudo">Mudo</h3><p style=" text-align: center">Alter-ego productor. El sucesor de GEBO 042. Después de la misteriosa muerte de GEBO, su lugar fue imposible de ocupar por años, hasta que Mudo apareció de entre la niebla, demostrando con ritmos que el legado de GEBO seguía vivo.</p><div style="text-align: center;"></div>
+<!-- discografía de Mudo -->
+<h3 class="alias-title" id="gebo042">GEBO 042</h3><p style=" text-align: center">Iniciador del rito. Antes también conocido como "Gebo Mandra". Desapareció misteriosamente dejando una huella imborrable en la historia del beatmaking.</p><div style="text-align: center;"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="True" frameborder="0" height="315" src="https://www.youtube.com/embed/MgRPsFGKUVI" width="560"></iframe></div>
+<!-- discografía de GEBO 042 -->
+<h3 class="alias-title" id="muchacho2">Muchacho 2</h3><p style=" text-align: center">Poco se sabe de este personaje. 1/3 del power-trio "Doña Vulgo", junto a OCRE y sñlcd. Se dicen muchas cosas sobre el, se conoce poco. Pero por supuesto, su musica es un deleite.</p>
+<!-- discografía de Muchacho 2 -->
+<img alt="Imagen inferior" class="bottom-image" src="https://i.imgur.com/uohPXt1.jpeg" style="display:block; max-width:100%; height:auto; border-radius:12px; margin-top:20px; max-height:90vh; margin-left:auto; margin-right:auto;"/>
+</section>
+<section class="section" id="visual">
+<div class="gallery"><div style="text-align: center;"><img class="art" src="https://i.imgur.com/zeAeRV5.png"/><div style="font-style: italic; color: #6b7280; white-space: pre-line; margin-top: 4px;">por_que
+(2023)
+Collage</div></div><div style="text-align: center;"><img class="art" src="https://i.imgur.com/vcKV1sG.png"/><div style="font-style: italic; color: #6b7280; white-space: pre-line; margin-top: 4px;">brainhood2
+(2025)
+I.A. y Retoque de color</div></div><div style="text-align: center;"><img class="art" src="https://i.imgur.com/g6AyM9f.jpeg"/><div style="font-style: italic; color: #6b7280; white-space: pre-line; margin-top: 4px;">icono3
+(2025)
+I.A. y Edición</div></div><div style="text-align: center;"><img class="art" src="https://i.imgur.com/7QTorE0.png"/><div style="font-style: italic; color: #6b7280; white-space: pre-line; margin-top: 4px;">Wokko B
+(2022)
+Autorretrato, I.A. y Edición</div></div><div style="text-align: center;"><img class="art" src="https://i.imgur.com/FmLVHdF.png"/><div style="font-style: italic; color: #6b7280; white-space: pre-line; margin-top: 4px;">2 frame 5
+(2022)
+Autorretrato e I.A.</div></div></div>
+</section>
+</main>
+</body>
+</html>
